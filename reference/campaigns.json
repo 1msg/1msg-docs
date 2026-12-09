@@ -5136,8 +5136,7 @@
           },
           "messageSendTtlSeconds": {
             "type": "number",
-            "example": 86400,
-            "description": "How many seconds WhatsApp keeps trying to deliver this template. Same field as sendTemplate messageSendTtlSeconds. It sits beside params, not inside the params array. Omit it to use the template default."
+            "description": "How many seconds WhatsApp keeps trying to deliver this template. Same field as sendTemplate messageSendTtlSeconds. It sits beside params, not inside the params array. Omit it to use the template default. Allowed range depends on the template category: UTILITY 30-43200, AUTHENTICATION 30-900, MARKETING 43200-2592000 (marketing only with MM Lite). Text mode does not accept it."
           },
           "bindings": {
             "type": "object",
