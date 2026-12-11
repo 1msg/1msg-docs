@@ -14,3 +14,4 @@ description: "Подключение WhatsApp Business Account (WABA) к 1MSG и
 - [Channel ID + JWT](./channel-id-and-token.ru.md) — данные канала для запросов к API.
 - [Согласие клиента (opt-in)](./opt-in.ru.md) — зачем оно нужно и кто за него отвечает.
 - [Окно 24 часа](./24-hour-window.ru.md) — когда можно писать без шаблона.
+- [Время жизни сообщения](./message-lifetime.ru.md) — сколько WhatsApp пытается доставить сообщение после отправки.
