@@ -61,9 +61,6 @@
       "description": "WhatsApp Calling API (beta) — VoIP **signaling** proxy.\n\n1msg does **not** host media, store call history, or store recordings.\nYou need your own WebRTC or SIP stack.\n\n### Prerequisites\n- Meta Calling enabled on the number (Cloud API; not COEX)\n- Paid channel — trial / `subscriptionBlocked` → **403** plain text\n- Webhook URL configured (`POST /webhook`) for `calls` events\n\n### Inbound (user → business)\n1. Webhook `type=calls`, `event=connect` — take `call_id` + SDP **offer**\n2. Optional: `POST /initiateCall` `action=pre_accept` + WebRTC **answer** SDP\n3. `action=accept` + WebRTC **answer** SDP, or `action=reject`\n4. Later `event=terminate`, or `action=terminate` to hang up\n\nAnswer within ~**30–60s** or Meta ends as unanswered.\n\n**Critical:** `accept` / `pre_accept` need a **WebRTC-generated SDP answer**.\nDo **not** echo Meta's offer. Postman/curl alone cannot establish real media.\n\n### Outbound (business → user)\n1. Send Call Permission Request (CPR) — template or interactive\n2. Wait for permission reply on the **messages** webhook (`call_permission_reply`)\n3. `POST /initiateCall` `action=connect` + business SDP **offer**\n4. Apply Meta's SDP **answer** from the `calls` connect webhook\n\nMeta limits (summary): permission ~7 days; up to 5 calls / 24h / user;\nmax 2 CPR / 7 days; auto-revoke after 4 unanswered.\n\n### Webhooks (`type=calls`)\nPassthrough of Meta `field=calls` plus `type`, `instanceId`.\nEvents: connect (offer or answer SDP), statuses (`RINGING` / `ACCEPTED` /\n`REJECTED`), terminate. CPR replies use the messages path, not `type=calls`.\n\nSee operations below for request bodies and examples.\n\n\nRU: accept/pre_accept требуют WebRTC SDP answer; Postman alone не поднимает медиа."
     },
     {
-      "name": "Templates"
-    },
-    {
       "name": "Messaging"
     }
   ],
@@ -1241,7 +1238,7 @@
     "/addTemplate": {
       "post": {
         "tags": [
-          "Templates"
+          "Шаблоны"
         ],
         "summary": "Создать шаблон",
         "description": "Создаёт шаблон WABA (`name`, `category`, `language`, `components`). После создания Meta проверяет шаблон; список — `GET /templates`. Примеры запроса включают базовый шаблон и карусель / каталог Cloud API.\n\nЧтобы запросить номер у пользователя, известного только по BSUID, добавьте кнопку `REQUEST_CONTACT_INFO` в шаблон `UTILITY` или `MARKETING`. Поле `text` у кнопки передавать не нужно: WhatsApp сам ставит подпись и отклоняет свою. Параметров кнопки при отправке нет. В открытом 24-часовом окне вместо шаблона вызывайте `POST /sendContactInfo`.\n\n```json\n{ \"type\": \"BUTTONS\", \"buttons\": [{ \"type\": \"REQUEST_CONTACT_INFO\" }] }\n```",
@@ -1310,7 +1307,7 @@
     "/removeTemplate": {
       "post": {
         "tags": [
-          "Templates"
+          "Шаблоны"
         ],
         "summary": "Удалить шаблон",
         "description": "Удаляет шаблон по `name`. Удаляются все языковые версии с этим именем.",
