@@ -41,7 +41,7 @@ description: Сколько WhatsApp пытается доставить шаб�
 
 ## Для разработчиков
 
-В `sendTemplate` параметр `messageSendTtlSeconds` уходит в WhatsApp как `message_send_ttl_seconds`. Пустой параметр не передают: остаётся срок категории по умолчанию.
+В методе [sendTemplate](/ru/docs/reference/whatsapp/send-template) параметр `messageSendTtlSeconds` уходит в WhatsApp как `message_send_ttl_seconds`. Пустой параметр не передают: остаётся срок категории по умолчанию.
 
 ```json
 {

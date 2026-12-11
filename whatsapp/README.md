@@ -14,3 +14,4 @@ Guides for connecting your WhatsApp Business Account (WABA) to 1MSG and sending 
 - [Channel ID + JWT](./channel-id-and-token.md) — the credentials of a channel and how to pass them in an API request.
 - [Customer consent (opt-in)](./opt-in.md) — why you need consent before you message a customer first.
 - [24-hour conversation window](./24-hour-window.md) — when you can send free-form messages and when only a template.
+- [Message lifetime (TTL)](./message-lifetime.md) — how long WhatsApp keeps trying to deliver a template after it is sent.
